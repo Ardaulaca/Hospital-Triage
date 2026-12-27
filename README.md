@@ -2,7 +2,7 @@
 
 Data Structures – Individual Term Project 2026/2027 (Project 5)
 Student: **Arda Ulaca** (ID 1008298)
-GitHub repository: `https://github.com/<your-username>/hospital-triage`  ← replace with your link
+GitHub repository: https://github.com/Ardaulaca/Hospital-Triage
 
 An emergency-department triage simulator in Java. Patients are treated by **urgency first
 (1 = critical … 5 = non-urgent), then by arrival time**. The same patient stream can also be

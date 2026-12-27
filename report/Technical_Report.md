@@ -1,7 +1,7 @@
 ---
 title: "Hospital Patient Priority Management System"
 subtitle: "Data Structures – Individual Term Project 2026/2027 · Project 5 · Technical Report"
-author: "Arda Ulaca · Student ID 1008298 · GitHub: https://github.com/<your-username>/hospital-triage"
+author: "Arda Ulaca · Student ID 1008298 · GitHub: https://github.com/Ardaulaca/Hospital-Triage"
 ---
 
 # 1. Introduction and project objectives
