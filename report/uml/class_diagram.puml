@@ -1,0 +1,169 @@
+@startuml class_diagram
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam nodesep 30
+skinparam ranksep 45
+hide empty members
+title Hospital Patient Priority Management System - UML class diagram
+
+package "hospital.model" {
+  class Patient {
+    + {static} MIN_URGENCY : int = 1
+    + {static} MAX_URGENCY : int = 5
+    - id : int
+    - name : String
+    - urgency : int
+    - arrivalTime : int
+    - treatmentMinutes : int
+    - status : PatientStatus
+    - treatmentStartTime : int
+    + Patient(id, name, urgency, arrivalTime, treatmentMinutes)
+    + markTreated(startTime : int) : void
+    + waitingTime(now : int) : int
+    + {static} isValidUrgency(u : int) : boolean
+    + getters ...
+  }
+  enum PatientStatus {
+    WAITING
+    TREATED
+  }
+}
+
+package "hospital.ds  (OWN implementations)" #EFFAF0 {
+  class "BinaryHeapPQ<Key>" as BinaryHeapPQ {
+    - heap : Key[]
+    - n : int
+    - comparator : Comparator<Key>
+    + insert(key : Key) : void
+    + delMin() : Key
+    + min() : Key
+    + size() : int
+    + isEmpty() : boolean
+    + toArray() : Key[]
+    + isHeapOrdered() : boolean
+    - swim(k : int) : void
+    - sink(k : int) : void
+    - resize(capacity : int) : void
+  }
+  class MergeSort <<utility>> {
+    + {static} sort(a : T[], c : Comparator) : void
+    + {static} isSorted(a : T[], c : Comparator) : boolean
+    - {static} merge(...) : void
+  }
+}
+
+package "hospital.core" {
+  class PatientComparators <<utility>> {
+    + {static} TRIAGE_ORDER : Comparator<Patient>
+    + {static} ARRIVAL_ORDER : Comparator<Patient>
+    + {static} BY_WAITING_TIME : Comparator<Patient>
+  }
+  class HospitalSystem {
+    - registry : SeparateChainingHashST<Integer, Patient>
+    - waiting : BinaryHeapPQ<Patient>
+    - treated : Queue<Patient>
+    - clock : int
+    + register(name, urgency, minutes) : Patient
+    + add(p : Patient) : void
+    + treatNext() : Patient
+    + advanceClock(minutes : int) : void
+    + find(id : int) : Patient
+    + waitingListInPriorityOrder() : Patient[]
+    + queuePosition(id : int) : int
+  }
+  class ShiftReport {
+    - treated : Patient[]
+    + averageWait(urgency : int) : double
+    + maxWait(urgency : int) : int
+    + longestWaits(k : int) : Patient[]
+    + sortedByWaitingTime() : Patient[]
+    + format(topK : int) : String
+  }
+}
+
+package "hospital.sim" {
+  interface WaitingLine {
+    + add(p : Patient) : void
+    + next() : Patient
+    + isEmpty() : boolean
+    + size() : int
+    + name() : String
+  }
+  class PriorityWaitingLine
+  class Algs4PriorityWaitingLine
+  class FifoWaitingLine
+  class ShiftSimulator {
+    - doctors : int
+    + run(patients : Patient[], line : WaitingLine) : SimulationResult
+  }
+  class SimulationResult {
+    - order : Patient[]
+    - waits : int[]
+    + averageWait(u : int) : double
+    + maxWait(u : int) : int
+  }
+  class PolicyComparison {
+    + {static} compare(patients, doctors) : String
+  }
+}
+
+package "hospital.data" {
+  class PatientGenerator <<utility>> {
+    + {static} generate(n : int, seed : long) : Patient[]
+    + {static} write(patients, file) : void
+  }
+  class PatientLoader <<utility>> {
+    + {static} load(file : String) : Result
+  }
+}
+
+package "hospital.app / bench / test" {
+  class HospitalApp
+  class Benchmark
+  class TestRunner
+}
+
+package "edu.princeton.cs.algs4  (library)" #F2F2F2 {
+  class MinPQ
+  class MaxPQ
+  class Queue
+  class SeparateChainingHashST
+  class In
+}
+
+Patient --> PatientStatus
+
+HospitalSystem *-- "1" BinaryHeapPQ : waiting
+HospitalSystem *-- "1" SeparateChainingHashST : registry
+HospitalSystem *-- "1" Queue : treated log
+HospitalSystem o-- "0..*" Patient
+HospitalSystem ..> PatientComparators
+HospitalSystem ..> MergeSort
+
+ShiftReport ..> MaxPQ : longest waits
+ShiftReport ..> MergeSort
+
+WaitingLine <|.. PriorityWaitingLine
+WaitingLine <|.. Algs4PriorityWaitingLine
+WaitingLine <|.. FifoWaitingLine
+PriorityWaitingLine *-- BinaryHeapPQ
+Algs4PriorityWaitingLine *-- MinPQ
+FifoWaitingLine *-- Queue
+ShiftSimulator ..> WaitingLine
+ShiftSimulator ..> SimulationResult : creates
+PolicyComparison ..> ShiftSimulator
+
+PatientLoader ..> In
+PatientLoader ..> Patient : creates
+PatientGenerator ..> Patient : creates
+
+HospitalApp --> HospitalSystem
+HospitalApp ..> ShiftReport
+HospitalApp ..> PolicyComparison
+HospitalApp ..> PatientLoader
+Benchmark ..> ShiftSimulator
+TestRunner ..> HospitalSystem
+@enduml

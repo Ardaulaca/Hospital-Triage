@@ -1,0 +1,234 @@
+=== Hospital Patient Priority Management System ===
+Urgency scale: 1 Critical, 2 Emergent, 3 Urgent, 4 Less urgent, 5 Non-urgent
+[Shift clock 00:00 | waiting 0 | treated 0]
+ 1) Register patient          2) Treat next patient
+ 3) Waiting list (priority)   4) Find patient by ID
+ 5) Advance clock             6) Load dataset file
+ 7) End-of-shift report       8) Compare priority vs FIFO
+ 9) Quick benchmark          10) Start a new shift
+ 0) Exit
+Choice: 
+File [Enter '-' for data/patients_100.csv]: Loaded 100 patients (0 bad lines, 0 duplicate ids). Clock set to 11:47.
+
+[Shift clock 11:47 | waiting 100 | treated 0]
+ 1) Register patient          2) Treat next patient
+ 3) Waiting list (priority)   4) Find patient by ID
+ 5) Advance clock             6) Load dataset file
+ 7) End-of-shift report       8) Compare priority vs FIFO
+ 9) Quick benchmark          10) Start a new shift
+ 0) Exit
+Choice: 
+Pos  Patient                                                      Waiting
+1    #8     Ali Stojanov           U1 (Critical)  arrived 01:43  WAITING 604 min
+2    #50    Arben Nikolova         U1 (Critical)  arrived 06:18  WAITING 329 min
+3    #69    Viktor Yilmaz          U1 (Critical)  arrived 08:32  WAITING 195 min
+4    #70    Elena Jovanov          U1 (Critical)  arrived 08:34  WAITING 193 min
+5    #10    Petar Stojanov         U2 (Emergent)  arrived 01:59  WAITING 588 min
+6    #14    Mila Yilmaz            U2 (Emergent)  arrived 02:29  WAITING 558 min
+7    #20    Sara Hoxha             U2 (Emergent)  arrived 03:08  WAITING 519 min
+8    #42    Mehmet Demir           U2 (Emergent)  arrived 05:37  WAITING 370 min
+9    #46    Mila Popovska          U2 (Emergent)  arrived 05:54  WAITING 353 min
+10   #59    Kristijan Stojanov     U2 (Emergent)  arrived 07:13  WAITING 274 min
+11   #74    Iva Ilievska           U2 (Emergent)  arrived 09:04  WAITING 163 min
+12   #77    Viktor Yilmaz          U2 (Emergent)  arrived 09:09  WAITING 158 min
+13   #1     Bojan Krasniqi         U3 (Urgent)    arrived 00:12  WAITING 695 min
+14   #2     Zeynep Todorov         U3 (Urgent)    arrived 00:17  WAITING 690 min
+15   #15    Mila Demir             U3 (Urgent)    arrived 02:37  WAITING 550 min
+16   #22    Damjan Berisha         U3 (Urgent)    arrived 03:10  WAITING 517 min
+17   #27    Emir Dimitrova         U3 (Urgent)    arrived 03:49  WAITING 478 min
+18   #29    Arben Stojanov         U3 (Urgent)    arrived 04:07  WAITING 460 min
+19   #31    Stefan Angelov         U3 (Urgent)    arrived 04:26  WAITING 441 min
+20   #33    Ajla Stojanov          U3 (Urgent)    arrived 04:34  WAITING 433 min
+21   #38    Dora Ristova           U3 (Urgent)    arrived 05:09  WAITING 398 min
+22   #41    Filip Georgiev         U3 (Urgent)    arrived 05:36  WAITING 371 min
+23   #44    Bojan Kaya             U3 (Urgent)    arrived 05:48  WAITING 359 min
+24   #48    Lea Trajkov            U3 (Urgent)    arrived 06:03  WAITING 344 min
+25   #49    Luka Angelov           U3 (Urgent)    arrived 06:03  WAITING 344 min
+26   #51    Elena Jovanov          U3 (Urgent)    arrived 06:18  WAITING 329 min
+27   #55    Ana Berisha            U3 (Urgent)    arrived 07:01  WAITING 286 min
+28   #56    Marko Popovska         U3 (Urgent)    arrived 07:04  WAITING 283 min
+29   #58    Arben Demir            U3 (Urgent)    arrived 07:10  WAITING 277 min
+30   #61    Ana Yilmaz             U3 (Urgent)    arrived 07:28  WAITING 259 min
+31   #62    Bojan Hoxha            U3 (Urgent)    arrived 07:36  WAITING 251 min
+32   #63    Arben Kaya             U3 (Urgent)    arrived 07:46  WAITING 241 min
+33   #64    Arben Todorov          U3 (Urgent)    arrived 07:53  WAITING 234 min
+34   #71    Filip Nikolova         U3 (Urgent)    arrived 08:35  WAITING 192 min
+35   #72    Stefan Mitreva         U3 (Urgent)    arrived 08:36  WAITING 191 min
+36   #75    Emir Angelov           U3 (Urgent)    arrived 09:05  WAITING 162 min
+37   #78    Sara Mitreva           U3 (Urgent)    arrived 09:18  WAITING 149 min
+38   #79    Bojan Yilmaz           U3 (Urgent)    arrived 09:22  WAITING 145 min
+39   #81    Mila Petrovski         U3 (Urgent)    arrived 09:49  WAITING 118 min
+40   #82    Jana Ristova           U3 (Urgent)    arrived 09:51  WAITING 116 min
+41   #87    Mila Petrovski         U3 (Urgent)    arrived 10:37  WAITING 70 min
+42   #91    Filip Dimitrova        U3 (Urgent)    arrived 10:48  WAITING 59 min
+43   #94    Nikola Demir           U3 (Urgent)    arrived 11:05  WAITING 42 min
+44   #96    Jana Demir             U3 (Urgent)    arrived 11:14  WAITING 33 min
+45   #3     Hana Angelov           U4 (Less urgent) arrived 00:47  WAITING 660 min
+46   #5     Ajla Kaya              U4 (Less urgent) arrived 01:13  WAITING 634 min
+47   #7     Emir Stojanov          U4 (Less urgent) arrived 01:40  WAITING 607 min
+48   #11    Dora Petrovski         U4 (Less urgent) arrived 02:05  WAITING 582 min
+49   #13    Filip Trajkov          U4 (Less urgent) arrived 02:19  WAITING 568 min
+50   #17    Stefan Dimitrova       U4 (Less urgent) arrived 02:38  WAITING 549 min
+51   #19    Iva Demir              U4 (Less urgent) arrived 02:49  WAITING 538 min
+52   #21    Ajla Krasniqi          U4 (Less urgent) arrived 03:09  WAITING 518 min
+53   #25    Sara Trajkov           U4 (Less urgent) arrived 03:38  WAITING 489 min
+54   #28    Damjan Popovska        U4 (Less urgent) arrived 03:50  WAITING 477 min
+55   #34    Ivana Petrovski        U4 (Less urgent) arrived 04:42  WAITING 425 min
+56   #35    David Angelov          U4 (Less urgent) arrived 04:45  WAITING 422 min
+57   #36    Lea Petrovski          U4 (Less urgent) arrived 04:59  WAITING 408 min
+58   #39    Zeynep Kaya            U4 (Less urgent) arrived 05:32  WAITING 375 min
+59   #43    Petar Angelov          U4 (Less urgent) arrived 05:41  WAITING 366 min
+60   #53    Stefan Ristova         U4 (Less urgent) arrived 06:49  WAITING 298 min
+61   #57    Ali Yilmaz             U4 (Less urgent) arrived 07:06  WAITING 281 min
+62   #65    Teodora Petrovski      U4 (Less urgent) arrived 07:57  WAITING 230 min
+63   #66    Mehmet Trajkov         U4 (Less urgent) arrived 07:59  WAITING 228 min
+64   #67    Iva Dimitrova          U4 (Less urgent) arrived 08:13  WAITING 214 min
+65   #68    Bojan Dimitrova        U4 (Less urgent) arrived 08:29  WAITING 198 min
+66   #76    Petar Trajkov          U4 (Less urgent) arrived 09:07  WAITING 160 min
+67   #80    Lea Stojanov           U4 (Less urgent) arrived 09:38  WAITING 129 min
+68   #84    Ivana Jovanov          U4 (Less urgent) arrived 10:16  WAITING 91 min
+69   #85    Arben Berisha          U4 (Less urgent) arrived 10:25  WAITING 82 min
+70   #86    Mila Nikolova          U4 (Less urgent) arrived 10:26  WAITING 81 min
+71   #90    Dora Georgiev          U4 (Less urgent) arrived 10:46  WAITING 61 min
+72   #100   Petar Krasniqi         U4 (Less urgent) arrived 11:47  WAITING 0 min
+73   #4     Teodora Todorov        U5 (Non-urgent) arrived 01:02  WAITING 645 min
+74   #6     Marko Demir            U5 (Non-urgent) arrived 01:37  WAITING 610 min
+75   #9     Filip Petrovski        U5 (Non-urgent) arrived 01:55  WAITING 592 min
+76   #12    Ema Ristova            U5 (Non-urgent) arrived 02:06  WAITING 581 min
+77   #16    Filip Georgiev         U5 (Non-urgent) arrived 02:38  WAITING 549 min
+78   #18    Ivana Angelov          U5 (Non-urgent) arrived 02:47  WAITING 540 min
+79   #23    Nikola Celik           U5 (Non-urgent) arrived 03:22  WAITING 505 min
+80   #24    Teodora Popovska       U5 (Non-urgent) arrived 03:36  WAITING 491 min
+81   #26    Emir Angelov           U5 (Non-urgent) arrived 03:41  WAITING 486 min
+82   #30    Kristijan Kaya         U5 (Non-urgent) arrived 04:21  WAITING 446 min
+83   #32    Stefan Nikolova        U5 (Non-urgent) arrived 04:32  WAITING 435 min
+84   #37    Nikola Demir           U5 (Non-urgent) arrived 05:03  WAITING 404 min
+85   #40    Kristijan Yilmaz       U5 (Non-urgent) arrived 05:32  WAITING 375 min
+86   #45    Bojan Trajkov          U5 (Non-urgent) arrived 05:48  WAITING 359 min
+87   #47    Filip Demir            U5 (Non-urgent) arrived 06:00  WAITING 347 min
+88   #52    Nikola Ristova         U5 (Non-urgent) arrived 06:27  WAITING 320 min
+89   #54    Marko Dimitrova        U5 (Non-urgent) arrived 06:59  WAITING 288 min
+90   #60    Emir Ristova           U5 (Non-urgent) arrived 07:25  WAITING 262 min
+91   #73    Maja Ilievska          U5 (Non-urgent) arrived 08:36  WAITING 191 min
+92   #83    Emir Yilmaz            U5 (Non-urgent) arrived 10:12  WAITING 95 min
+93   #88    Petar Celik            U5 (Non-urgent) arrived 10:37  WAITING 70 min
+94   #89    Filip Angelov          U5 (Non-urgent) arrived 10:45  WAITING 62 min
+95   #92    Filip Popovska         U5 (Non-urgent) arrived 10:59  WAITING 48 min
+96   #93    Marko Trajkov          U5 (Non-urgent) arrived 11:00  WAITING 47 min
+97   #95    Sara Georgiev          U5 (Non-urgent) arrived 11:09  WAITING 38 min
+98   #97    Ajla Petrovski         U5 (Non-urgent) arrived 11:20  WAITING 27 min
+99   #98    Elena Nikolova         U5 (Non-urgent) arrived 11:20  WAITING 27 min
+100  #99    Iva Demir              U5 (Non-urgent) arrived 11:33  WAITING 14 min
+
+[Shift clock 11:47 | waiting 100 | treated 0]
+ 1) Register patient          2) Treat next patient
+ 3) Waiting list (priority)   4) Find patient by ID
+ 5) Advance clock             6) Load dataset file
+ 7) End-of-shift report       8) Compare priority vs FIFO
+ 9) Quick benchmark          10) Start a new shift
+ 0) Exit
+Choice: 
+Patient ID: #57    Ali Yilmaz             U4 (Less urgent) arrived 07:06  WAITING
+Treatment time: 19 min
+Waiting for 281 min, position 61 in the queue.
+
+[Shift clock 11:47 | waiting 100 | treated 0]
+ 1) Register patient          2) Treat next patient
+ 3) Waiting list (priority)   4) Find patient by ID
+ 5) Advance clock             6) Load dataset file
+ 7) End-of-shift report       8) Compare priority vs FIFO
+ 9) Quick benchmark          10) Start a new shift
+ 0) Exit
+Choice: 
+Patient ID: No patient with ID 9999.
+
+[Shift clock 11:47 | waiting 100 | treated 0]
+ 1) Register patient          2) Treat next patient
+ 3) Waiting list (priority)   4) Find patient by ID
+ 5) Advance clock             6) Load dataset file
+ 7) End-of-shift report       8) Compare priority vs FIFO
+ 9) Quick benchmark          10) Start a new shift
+ 0) Exit
+Choice: 
+Now treating: #8     Ali Stojanov           U1 (Critical)  arrived 01:43  TREATED
+Waited 604 min.
+
+[Shift clock 11:47 | waiting 99 | treated 1]
+ 1) Register patient          2) Treat next patient
+ 3) Waiting list (priority)   4) Find patient by ID
+ 5) Advance clock             6) Load dataset file
+ 7) End-of-shift report       8) Compare priority vs FIFO
+ 9) Quick benchmark          10) Start a new shift
+ 0) Exit
+Choice: 
+Now treating: #50    Arben Nikolova         U1 (Critical)  arrived 06:18  TREATED
+Waited 329 min.
+
+[Shift clock 11:47 | waiting 98 | treated 2]
+ 1) Register patient          2) Treat next patient
+ 3) Waiting list (priority)   4) Find patient by ID
+ 5) Advance clock             6) Load dataset file
+ 7) End-of-shift report       8) Compare priority vs FIFO
+ 9) Quick benchmark          10) Start a new shift
+ 0) Exit
+Choice: 
+Minutes to advance: Clock is now 12:02
+
+[Shift clock 12:02 | waiting 98 | treated 2]
+ 1) Register patient          2) Treat next patient
+ 3) Waiting list (priority)   4) Find patient by ID
+ 5) Advance clock             6) Load dataset file
+ 7) End-of-shift report       8) Compare priority vs FIFO
+ 9) Quick benchmark          10) Start a new shift
+ 0) Exit
+Choice: 
+Name: Urgency (1 = critical ... 5 = non-urgent):   Please enter a number between 1 and 5.
+Urgency (1 = critical ... 5 = non-urgent):   Please enter a number between 1 and 5.
+Urgency (1 = critical ... 5 = non-urgent): Expected treatment time (minutes):   Please enter a whole number.
+Expected treatment time (minutes):   Please enter a number between 1 and 600.
+Expected treatment time (minutes): Registered: #101   Test Patient           U1 (Critical)  arrived 12:02  WAITING
+Position in queue: 3
+
+[Shift clock 12:02 | waiting 99 | treated 2]
+ 1) Register patient          2) Treat next patient
+ 3) Waiting list (priority)   4) Find patient by ID
+ 5) Advance clock             6) Load dataset file
+ 7) End-of-shift report       8) Compare priority vs FIFO
+ 9) Quick benchmark          10) Start a new shift
+ 0) Exit
+Choice: 
+Now treating: #69    Viktor Yilmaz          U1 (Critical)  arrived 08:32  TREATED
+Waited 210 min.
+
+[Shift clock 12:02 | waiting 98 | treated 3]
+ 1) Register patient          2) Treat next patient
+ 3) Waiting list (priority)   4) Find patient by ID
+ 5) Advance clock             6) Load dataset file
+ 7) End-of-shift report       8) Compare priority vs FIFO
+ 9) Quick benchmark          10) Start a new shift
+ 0) Exit
+Choice: 
+Patients treated: 3
+
+Urgency  Level         Treated Avg wait (min)     Max wait
+1        Critical            3          381.0          604
+2        Emergent            0            0.0            0
+3        Urgent              0            0.0            0
+4        Less urgent         0            0.0            0
+5        Non-urgent          0            0.0            0
+
+Longest waits:
+   604 min  #8     Ali Stojanov           U1 (Critical)  arrived 01:43  TREATED
+   329 min  #50    Arben Nikolova         U1 (Critical)  arrived 06:18  TREATED
+   210 min  #69    Viktor Yilmaz          U1 (Critical)  arrived 08:32  TREATED
+
+[Shift clock 12:02 | waiting 98 | treated 3]
+ 1) Register patient          2) Treat next patient
+ 3) Waiting list (priority)   4) Find patient by ID
+ 5) Advance clock             6) Load dataset file
+ 7) End-of-shift report       8) Compare priority vs FIFO
+ 9) Quick benchmark          10) Start a new shift
+ 0) Exit
+Choice: 
+
+Goodbye!

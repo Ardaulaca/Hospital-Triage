@@ -1,0 +1,25 @@
+experiment,structure,n,median_ms,ns_per_op
+insert+remove,own BinaryHeapPQ,1000,0.358,179.1
+insert+remove,algs4 MinPQ,1000,0.437,218.6
+insert+remove,algs4 Queue,1000,0.173,86.7
+insert+remove,own BinaryHeapPQ,10000,3.571,178.5
+insert+remove,algs4 MinPQ,10000,3.227,161.4
+insert+remove,algs4 Queue,10000,0.250,12.5
+insert+remove,own BinaryHeapPQ,100000,58.393,292.0
+insert+remove,algs4 MinPQ,100000,58.080,290.4
+insert+remove,algs4 Queue,100000,1.897,9.5
+insert+remove,own BinaryHeapPQ,1000000,1043.503,521.8
+insert+remove,algs4 MinPQ,1000000,974.458,487.2
+insert+remove,algs4 Queue,1000000,16.902,8.5
+simulation,priority policy,1000,0.268,268.5
+simulation,FIFO policy,1000,0.261,261.4
+simulation,priority policy,10000,1.669,166.9
+simulation,FIFO policy,10000,0.575,57.5
+simulation,priority policy,100000,11.613,116.1
+simulation,FIFO policy,100000,3.782,37.8
+simulation,priority policy,1000000,129.635,129.6
+simulation,FIFO policy,1000000,45.285,45.3
+sort,own MergeSort,1000,0.222,222.4
+sort,own MergeSort,10000,2.150,215.0
+sort,own MergeSort,100000,21.187,211.9
+sort,own MergeSort,1000000,533.398,533.4

@@ -1,0 +1,14 @@
+Dataset: data/patients_1000.csv
+Patients: 1000   Doctors: 3
+
+U   Level            N |     Priority queue |         FIFO queue
+                       |      avg       max |      avg       max
+----------------------------------------------------------------
+1   Critical        52 |      4.2        16 |     22.0       107
+2   Emergent       146 |      4.1        21 |     23.4       106
+3   Urgent         282 |     11.9        75 |     27.8       104
+4   Less urgent    307 |     40.9       238 |     25.3       103
+5   Non-urgent     213 |     98.3       598 |     24.5       101
+----------------------------------------------------------------
+All patients (avg wait) |     37.6           |     25.4          
+Longest waiting line   |       23           |       18          
